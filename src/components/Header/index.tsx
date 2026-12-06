@@ -3,6 +3,7 @@ import { Row, Col, Drawer } from "antd";
 import { withTranslation, TFunction } from "react-i18next";
 import { useHistory, useLocation } from "react-router-dom";
 import Container from "../../common/Container";
+import NavSupport, { NavSupportMenu } from "../Support/NavSupport";
 import { SvgIcon } from "../../common/SvgIcon";
 import { Button } from "../../common/Button";
 import {
@@ -45,7 +46,7 @@ const Header = ({ t }: { t: TFunction }) => {
     }
   };
 
-  const MenuItem = () => {
+  const MenuItem = ({ desktop = false }: { desktop?: boolean }) => {
     return (
       <>
         <CustomNavLinkSmall onClick={() => navigateTo("articles")}>
@@ -57,6 +58,11 @@ const Header = ({ t }: { t: TFunction }) => {
         <CustomNavLinkSmall onClick={() => navigateTo("mission")}>
           <Span>{t("Mission")}</Span>
         </CustomNavLinkSmall>
+        {desktop && (
+          <span className="nav-support-item">
+            <NavSupport />
+          </span>
+        )}
         <CustomNavLinkSmall
           style={{ width: "180px" }}
           onClick={() => navigateTo("contact")}
@@ -77,7 +83,7 @@ const Header = ({ t }: { t: TFunction }) => {
             <SvgIcon src="logo.svg" width="140px" height="50px" />
           </LogoContainer>
           <NotHidden>
-            <MenuItem />
+            <MenuItem desktop />
           </NotHidden>
           <Burger onClick={toggleButton}>
             <Outline />
@@ -95,6 +101,7 @@ const Header = ({ t }: { t: TFunction }) => {
             </Label>
           </Col>
           <MenuItem />
+          <NavSupportMenu />
         </Drawer>
       </Container>
     </HeaderSection>

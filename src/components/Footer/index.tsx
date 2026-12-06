@@ -2,6 +2,7 @@ import { Row, Col } from "antd";
 import { withTranslation, TFunction } from "react-i18next";
 import { SvgIcon } from "../../common/SvgIcon";
 import Container from "../../common/Container";
+import SupportLinks from "../Support/SupportLinks";
 import { useHistory } from "react-router-dom";
 
 import {
@@ -102,6 +103,9 @@ const Footer = ({ t }: { t: TFunction }) => {
               </Para>
             </Col>
           </Row>
+          <div className="footer-support">
+            <SupportLinks />
+          </div>
         </Container>
       </FooterSection>
       <Extra>
