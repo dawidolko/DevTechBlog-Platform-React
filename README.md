@@ -1,195 +1,124 @@
 <p align="center">
-  <a href="https://devtechblog.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="DevPulse — Developer Tech Blog: web platform. Modern Developer Tech Blog with React & TypeScript - Practical articles on React, TypeScript, Node.js, DevOps, AI and system design" width="100%"></a>
+  <a href="https://devtechblog.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="DevPulse: twelve articles for developers drawn as one pulse line" width="100%"></a>
 </p>
 
-# DevPulse — Developer Tech Blog
+# DevPulse
 
-> 🚀 **Modern Developer Tech Blog with React & TypeScript** - Practical articles on React, TypeScript, Node.js, DevOps, AI and system design
+> A developer blog where every article has its own pulse
 
-**DevPulse** is a modern developer tech blog built as a single-page React application with TypeScript, Ant Design and Styled Components. It presents practical engineering articles across categories such as React, TypeScript, Node.js, DevOps, System Design, AI & ML, Web Performance and Career.
+**DevPulse** is a blog with practical articles on React, TypeScript, Node.js, DevOps, system design, AI and work in a team. Each article is drawn as a pulse line made from its text: a beat is a section, a taller beat is a longer section, a dip is a code example. The same line leads through the home page, shows how far you have read and works as contents.
 
-The repository demonstrates a clean separation between the data layer and the presentation layer: all blog posts, authors and categories live as typed TypeScript modules under `src/data/`, while components stay purely presentational. It also showcases lazy-loaded routing, scroll-triggered animations and automated deployment to GitHub Pages.
+The site is a set of files. Every page is finished HTML, there is no server, no account and no tracker.
 
-![React](https://img.shields.io/badge/React-18.2-61DAFB?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-4.9-3178C6?logo=typescript&logoColor=white)
-![Ant Design](https://img.shields.io/badge/Ant%20Design-4.24-0170FE?logo=antdesign&logoColor=white)
-![Styled Components](https://img.shields.io/badge/styled--components-5.3-DB7093?logo=styledcomponents&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Live site](https://devtechblog.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
+**[Live site](https://devtechblog.dawidolko.pl/)** · [Screenshots](#screenshots) · [Getting started](#getting-started) · [Changelog](CHANGELOG.md)
 
----
+## Features
 
-## 🎯 Key Features
+- **Pulse line**: choose an article on the line of the home page, follow the progress while reading, jump to a section by its beat.
+- **Search**: titles, headings and full text, with other spellings (`k8s`, `ts`), opened with `/` or Ctrl+K. A hit leads to the section.
+- **Topics and reading paths**: eight topics with terms worth knowing, five paths that put articles in an order. Marks for read articles stay in the browser.
+- **Checked examples**: code marked "Checked" is type-checked, run and compared with the printed output by the tests of this repository.
+- **Reading**: reading time, contents, code with a copy button, related articles, a link to report a mistake, an RSS feed.
+- **Light and dark theme**, an accessibility panel, a site that can be installed and opened without a connection.
 
-- 📰 **Blog Post Cards** — Post previews grouped by category, with excerpt, tags, author, date and read time
-- 📄 **Post Detail Pages** — Dedicated route (`/post/:id`) rendering the full article content
-- 🏷️ **Category System** — Eight typed categories (React, TypeScript, Node.js, DevOps, System Design, AI & ML, Web Performance, Career), each with its own colour and icon
-- 🗂️ **Separated Data Layer** — Posts, authors, categories and their TypeScript interfaces live in `src/data/`, independent of the UI
-- ⚡ **Lazy-Loaded Routing** — React Router v5 with `HashRouter` and `React.lazy` code splitting per page
-- 🎞️ **Scroll Animations** — Reveal-on-scroll effects powered by React Awesome Reveal
-- 📬 **Contact Form** — Client-side validation through a custom `useForm` hook and validation rules
-- 📜 **Policy Pages** — Privacy Policy and Editorial Guidelines as standalone routes
-- 🌐 **i18n Ready** — i18next with browser language detection and English translation files
-- 📱 **Responsive Layout** — Mobile-friendly design with a hamburger menu in the header
-- 🧩 **PWA Manifest** — Web app manifest with 192/512 icons, standalone display and theme colour
-- 🤖 **CI/CD** — GitHub Actions workflow that builds and deploys to GitHub Pages on every push to `main`
+## Screenshots
 
----
+| Home | Home, dark theme |
+| --- | --- |
+| ![The home page with the pulse line of all articles](docs/screenshots/home.webp) | ![The home page in the dark theme](docs/screenshots/home-dark.webp) |
 
-## 🖼️ Screenshots
+| An article | The list |
+| --- | --- |
+| ![An article with contents, the reading line and a checked example](docs/screenshots/article.webp) | ![All articles with topic filters](docs/screenshots/articles.webp) |
 
-| Home Page | Blog Section |
-|---|---|
-| ![DevPulse home page with hero section and navigation](docs/screenshots/home.webp) | ![DevPulse blog section showing post cards grouped by category](docs/screenshots/blog.webp) |
+| A topic | Reading paths |
+| --- | --- |
+| ![The Node.js topic with terms worth knowing](docs/screenshots/topic.webp) | ![Reading paths with stops](docs/screenshots/paths.webp) |
 
----
-
-## 🎬 Demo
+| Phone | Phone, reading | Phone, dark theme |
+| --- | --- | --- |
+| ![The home page on a phone](docs/screenshots/phone-home.webp) | ![An article on a phone](docs/screenshots/phone-article.webp) | ![The list on a phone in the dark theme](docs/screenshots/phone-dark.webp) |
 
 <p align="center">
-  <img src="docs/readme/demo.webp" alt="DevPulse: a short scroll through the live site" width="80%">
+  <img src="docs/readme/demo.webp" alt="Articles are chosen on the pulse line, then one is read" width="80%">
 </p>
 
----
+## Getting started
 
-## 🛠️ Technology Stack
-
-### Frontend
-
-- **React 18.2** — Component-based UI library
-- **TypeScript 4.9** — Static typing across components and the data layer
-- **Styled Components 5.3** — CSS-in-JS styling and global styles
-- **Ant Design 4.24** — UI component library (grid, form controls, drawer)
-- **React Router v5.3** — Client-side routing via `HashRouter`
-- **React Awesome Reveal 3.8** — Scroll-triggered reveal animations
-- **i18next / react-i18next** — Internationalisation with browser language detection
-
-### Build & Tooling
-
-- **React Scripts 5.0 (Create React App)** — Dev server, build pipeline and Jest test runner
-- **ESLint** — `react-app` configuration
-
-### Infrastructure
-
-- **GitHub Actions** — Automated build and deploy workflow (`.github/workflows/deploy.yml`)
-- **GitHub Pages** — Static hosting, custom domain configured through `CNAME`
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- **Node.js** >= 14.x
-- **npm** >= 6.x (or **yarn** >= 1.22)
-- **Git** for version control
-- A modern web browser (Chrome, Firefox, Safari, Edge)
-
-### 1. Clone the Repository
+Node.js 24 is used in the deployment; 22.18 is the oldest version that runs the tests.
 
 ```bash
 git clone https://github.com/dawidolko/DevTechBlog-Platform-React.git
 cd DevTechBlog-Platform-React
-```
-
-### 2. Install Dependencies
-
-```bash
 npm install
+npm run dev
 ```
 
-### 3. Run
+The site opens at [http://localhost:5173](http://localhost:5173).
 
-```bash
-npm start
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server; pages are rendered on every request |
+| `npm run build` | Writes the finished site to `build/` |
+| `npm run preview` | Serves `build/` on port 4173 |
+| `npm run typecheck`, `npm run lint`, `npm test` | Types, lint rules, unit tests and the examples of the articles |
+| `npm run test:export` | Reads the built pages: titles, links, structured data, sitemap |
+| `npm run verify` | All of the above in one go, as in the workflow |
+| `npm run test:browser` | Clicks through the built site and runs axe; needs a local Chrome |
+| `npm run images` | Draws the share pictures, icons and screenshots again |
+
+`test:browser` and `images` take their tools from the environment, because the site itself does not need them: `PLAYWRIGHT` (path to `playwright-core/index.mjs`), `CHROME` (path to a browser), `AXE` (path to `axe.min.js`) and `PYTHON` (with Pillow).
+
+## Adding an article
+
+1. Add an entry to `src/data/posts.ts`.
+2. Write `src/data/articles/<id>.md`. Each `##` heading becomes a beat of the line.
+3. To have an example checked, write its fence as ` ```ts title="name.ts" run ` and follow it with ` ```text title="Output" `.
+4. Run `npm run build`, `npm run images og` and `npm run verify`.
+
+Reading time, contents, search, the feed and the sitemap follow from the text.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[src/data: list and Markdown] --> B[src/server: content, code colours, page list]
+  B --> C[scripts/prerender: HTML, sitemap, RSS, search index]
+  D[src/pages and src/components] --> C
+  C --> E[build/]
+  D --> F[client script: search, theme, marks]
+  F --> E
 ```
 
-The app opens at [http://localhost:3000](http://localhost:3000).
+| Folder | What is in it |
+| --- | --- |
+| `src/data` | Articles, topics and reading paths, without any markup of the page |
+| `src/lib` | Logic without a page: the pulse line, search, the list, the store |
+| `src/server` | Code used only during the build: Markdown, page list, titles, structured data |
+| `src/components`, `src/pages` | React components; the controls are in `src/components/ui` |
+| `src/styles` | Plain CSS with variables for both themes |
+| `scripts` | Prerender, checks, pictures, font subsets |
+| `tests` | Unit tests and the runner of the article examples |
 
-To create an optimized production build:
+The text of an article is not repeated in the script: the browser takes it from the page. The search plan is in [docs/seo.md](docs/seo.md).
 
-```bash
-npm run build
-```
+## Deployment
 
-The build output is written to the `build/` folder.
+A push to `main` runs `npm run verify` and publishes `build/` on GitHub Pages; a pull request only runs the checks. The domain is set by `public/CNAME`.
 
-### Available Scripts
+## Licence
 
-| Command | Description |
-|---------|-------------|
-| `npm start` | Start development server on port 3000 |
-| `npm run build` | Create optimized production build |
-| `npm test` | Run tests with Jest |
+[MIT](LICENSE). Fonts and icons keep their own licences, listed in [CREDITS.md](CREDITS.md).
 
-### Deployment (GitHub Pages)
+## Author
 
-This project includes a GitHub Actions workflow that automatically deploys to GitHub Pages on every push to `main`.
-
-**To enable:**
-
-1. Go to your repository **Settings** > **Pages**
-2. Under **Source**, select **GitHub Actions**
-3. Push to `main` — the workflow will build and deploy automatically
-
-The workflow file is at `.github/workflows/deploy.yml`.
-
----
-
-## ♿ Accessibility
-
-An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
-
----
-
-## 📁 Project Structure
-
-```
-DevTechBlog-Platform-React/
-├── 📁 docs/
-│   └── 🖼️ screenshots/       # README preview images
-├── 📁 public/                # Static assets, index.html, manifest, CNAME, fonts, SVG icons
-├── 📁 src/
-│   ├── 🧱 common/            # Reusable UI primitives (Button, Input, TextArea, Container,
-│   │                         #   SvgIcon, ScrollToTop) + form hooks and validation rules
-│   ├── ⚛️ components/        # Feature components (Header, Footer, BlogCard, BlogSection,
-│   │                         #   Block, ContentBlock, MiddleBlock, ContactForm)
-│   ├── 📝 content/           # JSON content for page sections (Intro, About, Mission, …)
-│   ├── 📊 data/              # Data layer — posts.ts, authors.ts, categories.ts, types.ts
-│   ├── 🌍 locales/           # i18n translation files (en)
-│   ├── 📄 pages/             # Page components (Home, Post, Privacy, Guidelines)
-│   ├── 🛣️ router/            # Route configuration and lazy-loading router
-│   ├── 🎨 styles/            # Global styles
-│   └── 💻 index.tsx          # Application entry point
-├── 📦 package.json           # Project metadata and dependencies
-├── ⚙️ tsconfig.json          # TypeScript configuration
-└── 📖 README.md              # Project documentation
-```
-
----
-
-## 📊 Data Layer
-
-All blog data is stored in `src/data/` and separated from the presentation layer:
-
-- **`posts.ts`** — Blog post entries with title, excerpt, content, metadata
-- **`authors.ts`** — Author profiles
-- **`categories.ts`** — Category definitions with colors and icons
-- **`types.ts`** — TypeScript interfaces for all data models
-
-To add a new blog post, edit `src/data/posts.ts` and add an entry to the `blogPosts` array.
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE). Fonts and other third-party material keep their own licences, listed in [CREDITS.md](CREDITS.md).
-
----
-
-## 👨‍💻 Author
-
-**Dawid Olko** · Fullstack / AI Developer
+**Dawid Olko**, Fullstack / AI Developer
 
 [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
+
+If the project helps you: [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).

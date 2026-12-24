@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://devtechblog.dawidolko.pl/sitemap.xml
