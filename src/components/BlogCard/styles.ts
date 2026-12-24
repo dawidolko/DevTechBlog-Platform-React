@@ -1,80 +1,87 @@
 import styled from "styled-components";
 
-export const Card = styled("div")`
-  background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease-in-out;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  cursor: pointer;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-  }
-`;
-
-export const CardImage = styled("div")`
-  background: linear-gradient(135deg, #18216d 0%, #2e186a 100%);
-  padding: 2rem;
+export const CardImage = styled("div")<{ $color?: string }>`
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 180px;
+  height: 184px;
+  overflow: hidden;
+  background: #18216d;
+  border-bottom: 4px solid ${({ $color }) => $color || "#2e186a"};
 
   img {
-    width: 120px;
-    height: 120px;
-    opacity: 0.9;
+    width: 200px;
+    height: 160px;
+    transition: transform 0.3s ease-out;
+  }
+`;
+
+export const Card = styled("article")`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(24, 33, 109, 0.1);
+  transition: box-shadow 0.3s ease-out;
+
+  &:hover {
+    box-shadow: 0 10px 30px rgba(24, 33, 109, 0.18);
+  }
+
+  &:hover ${CardImage} img {
+    transform: translateY(-6px) scale(1.06);
+  }
+
+  &:focus-within {
+    outline: 3px solid #2e186a;
+    outline-offset: 3px;
   }
 `;
 
 export const CardBody = styled("div")`
-  padding: 1.5rem;
+  padding: 1.25rem 1.5rem 1.25rem;
   display: flex;
   flex-direction: column;
   flex: 1;
-`;
-
-export const CategoryBadge = styled("span")<{ bgColor?: string }>`
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #fff;
-  background: ${({ bgColor }) => bgColor || "#2e186a"};
-  width: fit-content;
-  margin-bottom: 0.75rem;
-  font-family: "DM Sans Bold", sans-serif;
-  letter-spacing: 0.3px;
 `;
 
 export const CardTitle = styled("h3")`
   font-size: 1.2rem;
   line-height: 1.4;
   color: #18216d;
-  margin: 0 0 0.75rem 0;
+  margin: 0.75rem 0 0.5rem;
   font-family: "DM Sans Bold", sans-serif;
 
+  a {
+    color: inherit;
+    font-family: inherit;
+  }
+
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  a:focus-visible {
+    outline: none;
+  }
+
   @media only screen and (max-width: 414px) {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
   }
 `;
 
 export const CardExcerpt = styled("p")`
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-size: 0.95rem;
+  line-height: 1.55;
   color: #4a4a6a;
   margin: 0 0 1rem 0;
   flex: 1;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 `;
 
 export const CardMeta = styled("div")`
@@ -82,34 +89,30 @@ export const CardMeta = styled("div")`
   align-items: center;
   justify-content: space-between;
   padding-top: 1rem;
-  border-top: 1px solid #f0f0f5;
-  margin-top: auto;
+  border-top: 1px solid #e0e0ee;
 `;
 
 export const AuthorInfo = styled("div")`
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-`;
-
-export const AuthorAvatar = styled("span")`
-  font-size: 1.5rem;
+  gap: 0.6rem;
+  line-height: 1.35;
 `;
 
 export const AuthorName = styled("span")`
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: #18216d;
   font-family: "DM Sans Bold", sans-serif;
 `;
 
 export const ReadTime = styled("span")`
   font-size: 0.8rem;
-  color: #8888a0;
+  color: #6b6b8d;
 `;
 
-export const DateText = styled("span")`
-  font-size: 0.75rem;
-  color: #8888a0;
+export const DateText = styled("time")`
+  font-size: 0.8rem;
+  color: #6b6b8d;
   display: block;
 `;
 
@@ -118,15 +121,9 @@ export const FeaturedBadge = styled("div")`
   top: 1rem;
   right: 1rem;
   background: rgb(255, 130, 92);
-  color: #fff;
+  color: #18216d;
   padding: 0.2rem 0.6rem;
   border-radius: 4px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-`;
-
-export const CardImageWrapper = styled("div")`
-  position: relative;
+  font-family: "DM Sans Bold", sans-serif;
+  font-size: 0.75rem;
 `;

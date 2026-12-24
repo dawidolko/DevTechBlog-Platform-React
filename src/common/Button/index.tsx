@@ -1,8 +1,12 @@
-import { StyledButton } from "./styles";
-import { ButtonProps } from "../types";
+import { StyledButton, StyledButtonLink } from "./styles";
+import { ButtonLinkProps, ButtonProps } from "../types";
 
-export const Button = ({ color, children, onClick }: ButtonProps) => (
-  <StyledButton $color={color} onClick={onClick}>
+export const Button = ({ children, onClick }: ButtonProps) => (
+  <StyledButton onClick={onClick}>{children}</StyledButton>
+);
+
+export const ButtonLink = ({ to, light, children, onClick }: ButtonLinkProps) => (
+  <StyledButtonLink to={to} $light={light} onClick={onClick}>
     {children}
-  </StyledButton>
+  </StyledButtonLink>
 );

@@ -1,6 +1,5 @@
 export interface Author {
   name: string;
-  avatar: string;
   role: string;
   bio: string;
   social: {
@@ -38,5 +37,4 @@ export interface CategoryInfo {
   name: Category;
   description: string;
   color: string;
-  icon: string;
 }

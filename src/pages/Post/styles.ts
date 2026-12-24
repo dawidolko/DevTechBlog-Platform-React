@@ -1,10 +1,10 @@
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 
-export const PostContainer = styled("article")`
-  max-width: 800px;
+export const PostContainer = styled("div")`
+  max-width: 720px;
   margin: 0 auto;
-  padding: 2rem 0 4rem;
+  padding: 1.5rem 0 var(--section-gap);
 `;
 
 export const BackLink = styled(Link)`
@@ -13,35 +13,23 @@ export const BackLink = styled(Link)`
   gap: 0.5rem;
   color: #18216d;
   font-size: 0.95rem;
-  margin-bottom: 2rem;
-  transition: color 0.2s;
+  margin-bottom: 1.25rem;
 
   &:hover {
-    color: rgb(255, 130, 92);
+    text-decoration: underline rgb(255, 130, 92) 2px;
+    text-underline-offset: 4px;
   }
 `;
 
 export const PostHeader = styled("header")`
-  margin-bottom: 2.5rem;
-`;
-
-export const CategoryBadge = styled("span")<{ bgColor?: string }>`
-  display: inline-block;
-  padding: 0.3rem 0.85rem;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #fff;
-  background: ${({ bgColor }) => bgColor || "#2e186a"};
-  margin-bottom: 1rem;
-  font-family: "DM Sans Bold", sans-serif;
+  margin-bottom: 1.5rem;
 `;
 
 export const PostTitle = styled("h1")`
-  font-size: 2.8rem;
+  font-size: 2.6rem;
   line-height: 1.2;
   color: #18216d;
-  margin: 0 0 1.5rem 0;
+  margin: 0.75rem 0 1.25rem;
   font-family: "DM Sans Bold", sans-serif;
 
   @media only screen and (max-width: 768px) {
@@ -49,16 +37,14 @@ export const PostTitle = styled("h1")`
   }
 
   @media only screen and (max-width: 414px) {
-    font-size: 1.6rem;
+    font-size: 1.75rem;
   }
 `;
 
 export const PostMeta = styled("div")`
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid #e0e0ee;
+  gap: 0.75rem 1.5rem;
   flex-wrap: wrap;
 `;
 
@@ -66,10 +52,6 @@ export const AuthorSection = styled("div")`
   display: flex;
   align-items: center;
   gap: 0.75rem;
-`;
-
-export const AuthorAvatar = styled("span")`
-  font-size: 2.2rem;
 `;
 
 export const AuthorDetails = styled("div")`
@@ -104,53 +86,61 @@ export const MetaDot = styled("span")`
   background: #c0c0d0;
 `;
 
-export const HeroImage = styled("div")`
-  background: linear-gradient(135deg, #18216d 0%, #2e186a 50%, #18216d 100%);
-  border-radius: 12px;
-  padding: 3rem;
+export const HeroImage = styled("div")<{ $color?: string }>`
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 2.5rem;
-  min-height: 250px;
+  height: 240px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  background: #18216d;
+  border-bottom: 4px solid ${({ $color }) => $color || "#2e186a"};
+  border-radius: 12px;
 
   img {
-    width: 200px;
+    width: 250px;
     height: 200px;
-    opacity: 0.85;
   }
 
   @media only screen and (max-width: 575px) {
-    padding: 2rem;
-    min-height: 180px;
+    height: 184px;
+    margin-bottom: 1.5rem;
 
     img {
-      width: 140px;
-      height: 140px;
+      width: 200px;
+      height: 160px;
     }
   }
 `;
 
 export const PostContent = styled("div")`
   font-size: 1.15rem;
-  line-height: 1.8;
+  line-height: 1.7;
   color: #2a2a4a;
 
+  h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
   p {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
+    line-height: 1.7;
     color: #2a2a4a;
     font-size: 1.15rem;
   }
 
-  strong {
-    color: #18216d;
-    font-family: "DM Sans Bold", sans-serif;
-  }
-
   ul,
   ol {
-    margin: 1rem 0 1.5rem 1.5rem;
+    margin: 0 0 1.25rem;
+    padding-left: 1.5rem;
     color: #2a2a4a;
+  }
+
+  li::marker {
+    color: #18216d;
+    font-family: "DM Sans Bold", sans-serif;
   }
 
   li {
@@ -186,8 +176,8 @@ export const TagsContainer = styled("div")`
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 2.5rem;
-  padding-top: 2rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
   border-top: 1px solid #e0e0ee;
 `;
 
@@ -200,25 +190,63 @@ export const Tag = styled("span")`
   font-family: "DM Sans Light", sans-serif;
 `;
 
-export const RelatedSection = styled("section")`
-  margin-top: 3rem;
-  padding-top: 2.5rem;
-  border-top: 2px solid #f0f1ff;
+export const NextArticle = styled(Link)`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 1.5rem;
+  align-items: center;
+  margin-top: 2rem;
+  padding: 1.1rem 1.5rem;
+  border: 1px solid #cdd1e4;
+  border-radius: 12px;
+  color: #18216d;
+  line-height: 1.4;
+  transition: border-color 0.2s ease-out, background-color 0.2s ease-out;
+
+  span {
+    color: #6b6b8d;
+    font-size: 0.9rem;
+  }
+
+  strong {
+    font-family: "DM Sans Bold", sans-serif;
+    font-size: 1.15rem;
+  }
+
+  svg {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease-out;
+  }
+
+  &:hover {
+    border-color: #18216d;
+    background: #f0f1ff;
+  }
+
+  &:hover svg {
+    transform: translateX(4px);
+  }
 `;
 
-export const RelatedTitle = styled("h3")`
+export const RelatedSection = styled("section")`
+  margin-top: 2.5rem;
+`;
+
+export const RelatedTitle = styled("h2")`
   font-size: 1.5rem;
   color: #18216d;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   font-family: "DM Sans Bold", sans-serif;
 `;
 
 export const RelatedGrid = styled("div")`
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1.5rem;
-
-  @media only screen and (max-width: 575px) {
-    grid-template-columns: 1fr;
-  }
 `;

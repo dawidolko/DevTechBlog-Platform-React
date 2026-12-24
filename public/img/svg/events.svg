@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400">
+  <circle cx="250" cy="200" r="160" fill="#f0f1ff" opacity="0.4"/>
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 9">
+    <path d="M135 120H180Q205 120 205 150V165" stroke="#ff825c"/>
+    <path d="M135 280H180Q205 280 205 250V235" stroke="#ff825c"/>
+    <path d="M320 200H362M295 165V150Q295 100 325 100H362M295 235V250Q295 300 325 300H362" stroke="#61DAFB"/>
+  </g>
+  <rect x="75" y="90" width="70" height="60" rx="10" fill="#ff825c"/>
+  <rect x="75" y="250" width="70" height="60" rx="10" fill="#ff825c"/>
+  <g fill="#fff">
+    <rect x="89" y="106" width="42" height="7" rx="3"/>
+    <rect x="89" y="121" width="26" height="7" rx="3" opacity="0.7"/>
+    <rect x="89" y="266" width="42" height="7" rx="3"/>
+    <rect x="89" y="281" width="26" height="7" rx="3" opacity="0.7"/>
+  </g>
+  <rect x="180" y="155" width="140" height="90" rx="12" fill="#1a1a2e" stroke="#2e186a" stroke-width="4"/>
+  <rect x="195" y="180" width="22" height="40" rx="4" fill="#ff825c"/>
+  <rect x="225" y="180" width="22" height="40" rx="4" fill="#c4b5fd"/>
+  <rect x="255" y="180" width="22" height="40" rx="4" fill="#61DAFB"/>
+  <rect x="285" y="180" width="22" height="40" rx="4" fill="#98d4a6"/>
+  <circle cx="390" cy="100" r="27" fill="#61DAFB"/>
+  <circle cx="390" cy="200" r="27" fill="#61DAFB"/>
+  <circle cx="390" cy="300" r="27" fill="#61DAFB"/>
+  <path d="M379 100l8 8 14-16M379 200l8 8 14-16M379 300l8 8 14-16" fill="none" stroke="#18216d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

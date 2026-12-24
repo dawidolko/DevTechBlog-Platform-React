@@ -1,136 +1,107 @@
+/*
+  Up to 1240 px the accessibility and support buttons stand at the end of the page
+  instead of floating over it (see src/styles/styles.ts). The last padding of the
+  footer is the room they stand in.
+*/
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 
-export const FooterSection = styled("div")`
+export const FooterSection = styled("footer")`
+  padding: 2.5rem 0 1.5rem;
   background: rgb(241, 242, 243);
-  padding: 2.5rem 0;
-`;
 
-export const Title = styled("h2")`
-  font-size: 22px;
-  text-transform: capitalize;
-  color: #18216d;
-
-  @media screen and (max-width: 414px) {
-    padding: 1.5rem 0;
+  @media only screen and (max-width: 1240px) {
+    padding-bottom: 88px;
   }
 `;
 
-export const NavLink = styled(Link)`
-  display: block;
-  font-size: 1rem;
-  margin-bottom: 0.625rem;
-  transition: all 0.2s ease-in-out;
+export const Columns = styled("div")`
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 2rem;
 
-  &:hover,
-  &:active,
-  &:focus {
-    color: #15418e;
+  @media only screen and (max-width: 890px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+  }
+`;
+
+export const Title = styled("h2")`
+  margin-bottom: 0.6rem;
+  font-size: 1.2rem;
+`;
+
+export const Para = styled("p")`
+  max-width: 280px;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+`;
+
+export const Large = styled(Link)`
+  display: block;
+  max-width: max-content;
+  padding: 0.3rem 0;
+  color: #18216d;
+  font-size: 1rem;
+  line-height: 1.5;
+
+  &:hover {
+    text-decoration: underline rgb(255, 130, 92) 2px;
+    text-underline-offset: 4px;
+  }
+`;
+
+export const Chat = styled("a")`
+  display: inline-block;
+  margin-top: 0.6rem;
+  color: #18216d;
+  border-bottom: 1px solid #18216d;
+  font-size: 1.15rem;
+  transition: border-color 0.2s ease-out;
+
+  &:hover {
+    border-color: rgb(255, 130, 92);
   }
 `;
 
 export const Extra = styled("div")`
-  background: rgb(241, 242, 243);
-  position: relative;
-  width: 100%;
-  margin-right: auto;
-  margin-left: auto;
-  padding-bottom: 2rem;
-`;
-
-export const LogoContainer = styled("div")`
   display: flex;
-  position: relative;
-`;
-
-export const Para = styled("div")`
-  color: #18216d;
-  font-size: 14px;
-  width: 70%;
-`;
-
-export const Large = styled(Link)`
-  font-size: 16px;
-  color: #000;
-  cursor: pointer;
-  transition: all 0.3s ease-in-out;
-  text-transform: capitalize;
-  line-height: 24px;
-  display: block;
-  margin-bottom: 0.625rem;
-  max-width: max-content;
-
-  &:hover {
-    color: rgb(255, 130, 92);
-    text-underline-position: under;
-    text-decoration: rgb(255, 130, 92) wavy underline;
-  }
-`;
-
-export const Chat = styled("p")`
-  color: #18216d;
-  max-width: fit-content;
-  border-bottom: 1px solid #18216d;
-  cursor: pointer;
-  margin-top: 1rem;
-  transition: all 0.3s ease-in-out;
-
-  &:hover {
-    border-bottom: 1px solid rgb(255, 130, 92);
-    color: rgb(255, 130, 92);
-  }
-`;
-
-export const Empty = styled("div")`
-  position: relative;
-  height: 53px;
-`;
-
-export const FooterContainer = styled("div")`
-  max-width: 510px;
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  text-align: center;
+  flex-wrap: wrap;
   align-items: center;
-  transition: all 0.1s ease-in-out;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #cdd1d4;
+`;
+
+export const LogoLink = styled(Link)`
+  display: flex;
+`;
+
+export const BottomRow = styled("div")`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+`;
+
+export const Social = styled("div")`
+  display: flex;
+  gap: 0.25rem;
+  margin-left: -10px;
 
   a {
-    &:hover,
-    &:active,
-    &:focus {
-      -webkit-transform: scale(1.1);
-      -ms-transform: scale(1.1);
-      transform: scale(1.1);
-    }
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease-out;
   }
 
-  @media screen and (max-width: 769px) {
-    width: auto;
-
-    a:not(:last-child) {
-      display: none;
-    }
-  }
-
-  div {
-    cursor: pointer;
-    margin-right: 15px;
-    width: 25px;
-    height: 25px;
-
-    &:hover {
-      fill: rgb(255, 130, 92);
-    }
-  }
-`;
-
-export const Language = styled("h2")`
-  font-size: 22px;
-  text-transform: capitalize;
-  color: #18216d;
-
-  @media screen and (max-width: 414px) {
-    padding: 1.5rem 0;
+  a:hover {
+    background: #fff;
   }
 `;

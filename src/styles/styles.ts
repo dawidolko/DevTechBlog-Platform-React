@@ -1,3 +1,16 @@
+/*
+  Global styles. --section-gap is the one distance between the sections of a page.
+
+  The skip link is hidden above the page until the keyboard reaches it. #main-content
+  is its target and not a tab stop, so it shows no outline.
+
+  The accessibility and support buttons float in the free margin of wide windows. Up
+  to 1240 px there is no such margin, so they stand side by side in the room kept
+  free at the end of the footer and never lie over the text. The accessibility panel
+  stays fixed to the window, because the phone menu opens it from any place.
+  The files in public/a11y and public/support are copies shared between sites and
+  are left alone.
+*/
 import { createGlobalStyle } from "styled-components";
 
 export const Styles = createGlobalStyle`
@@ -42,13 +55,35 @@ export const Styles = createGlobalStyle`
     }
 
 
+    :root {
+        --header-height: 76px;
+        --section-gap: 72px;
+    }
+
+    @media only screen and (max-width: 767px) {
+        :root {
+            --header-height: 68px;
+            --section-gap: 52px;
+        }
+    }
+
+    html:has(dialog[open]) {
+        overflow: hidden;
+    }
+
+    main [id] {
+        scroll-margin-top: calc(var(--header-height) + 24px);
+    }
+
     body {
+        position: relative;
+        height: auto;
+        min-height: 100%;
         margin:0;
         padding:0;
         border: 0;
         outline: 0;
         background: #fff;
-        overflow-x: hidden;
     }
 
     a:hover {
@@ -79,26 +114,41 @@ export const Styles = createGlobalStyle`
     h6 {
         font-family: 'DM Sans Bold', serif;
         color: #18216d;
-        font-size: 56px;
+        font-size: 2.5rem;
         line-height: 1.18;
+        margin: 0;
+        text-wrap: balance;
 
         @media only screen and (max-width: 890px) {
-          font-size: 47px;
+          font-size: 2.1rem;
         }
       
         @media only screen and (max-width: 414px) {
-          font-size: 32px;
+          font-size: 1.8rem;
         }
     }
 
     p {
         color: #18216d;
-        font-size: 21px;        
-        line-height: 1.41;
+        font-size: 1.25rem;
+        line-height: 1.5;
+
+        @media only screen and (max-width: 767px) {
+          font-size: 1.125rem;
+        }
     }
 
     h1 {
         font-weight: 600;
+        font-size: 2.875rem;
+
+        @media only screen and (max-width: 1024px) {
+          font-size: 2.4rem;
+        }
+
+        @media only screen and (max-width: 414px) {
+          font-size: clamp(1.7rem, 7.6vw, 2.1rem);
+        }
     }
 
     a {
@@ -115,26 +165,7 @@ export const Styles = createGlobalStyle`
         outline: none;
     }
 
-    .about-block-image svg {
-        text-align: center;
-    }
 
-    .ant-drawer-body {
-        display: flex;
-        flex-direction: column;
-        text-align: left;
-        padding-top: 1.5rem;
-    }
-
-    .ant-drawer-content-wrapper {
-        width: 300px !important;
-    }
-
-    /* -------------------------------------------------------------------
-       Accessibility (WCAG 2.1 AA)
-       ------------------------------------------------------------------- */
-
-    /* Skip link: hidden until keyboard focus, then pinned to the top. */
     .skip-link {
         position: absolute;
         top: -100px;
@@ -157,7 +188,6 @@ export const Styles = createGlobalStyle`
         outline-offset: 2px;
     }
 
-    /* Target of the skip link, not a tab stop of its own. */
     #main-content:focus {
         outline: none;
     }
@@ -169,6 +199,30 @@ export const Styles = createGlobalStyle`
         outline: 3px solid #2e186a;
         outline-offset: 3px;
         border-radius: 4px;
+    }
+
+    @media only screen and (max-width: 1240px) {
+        body .a11yp.a11yp--left,
+        body .supb.supb--left {
+            position: absolute;
+            bottom: 20px;
+            left: 18px;
+        }
+
+        body .supb.supb--left {
+            left: 78px;
+        }
+
+        body .supb--left .supb__panel {
+            left: -60px;
+        }
+
+        body .a11yp--left .a11yp__panel {
+            position: fixed;
+            bottom: 16px;
+            left: 16px;
+            max-height: calc(100vh - 32px);
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {

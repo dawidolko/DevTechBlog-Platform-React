@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import Container from "../../common/Container";
 import {
   PageContainer,
@@ -12,10 +11,6 @@ import {
 } from "./styles";
 
 const Guidelines = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
     <Container>
       <PageContainer>
@@ -46,7 +41,7 @@ const Guidelines = () => {
             </li>
             <li>
               <strong>Originality:</strong> Content is original and adds genuine
-              value. We don't rehash documentation — we explain the "why" behind
+              value. We don't rehash documentation. We explain the "why" behind
               the "how."
             </li>
           </List>
@@ -66,7 +61,7 @@ const Guidelines = () => {
               AI/ML, or web performance
             </li>
             <li>
-              Unique perspectives — share what you learned building real systems
+              Unique perspectives: share what you learned building real systems
             </li>
           </List>
         </Section>

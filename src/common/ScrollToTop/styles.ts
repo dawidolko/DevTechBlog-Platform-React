@@ -1,9 +1,10 @@
 import styled from "styled-components";
 
-export const ScrollUpContainer = styled("div")<{
-  show: boolean;
+export const ScrollUpButton = styled("button")<{
+  $show: boolean;
 }>`
-  padding: 10px;
+  padding: 12px;
+  border: 0;
   position: fixed;
   right: 30px;
   bottom: 30px;
@@ -14,13 +15,12 @@ export const ScrollUpContainer = styled("div")<{
   align-items: center;
   border-radius: 4px;
   transition: all 0.3s ease-in-out;
-  visibility: ${(p) => (p.show ? "visible" : "hidden")};
-  opacity: ${(p) => (p.show ? "1" : "0")};
+  visibility: ${(p) => (p.$show ? "visible" : "hidden")};
+  opacity: ${(p) => (p.$show ? "1" : "0")};
   display: flex;
 
   &:hover,
-  &:active,
-  &:focus {
+  &:active {
     background: rgb(224, 224, 224);
   }
 

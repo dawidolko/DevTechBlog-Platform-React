@@ -1,5 +1,5 @@
 import { withTranslation, TFunction } from "react-i18next";
-import { Container, TextWrapper, Content } from "./styles";
+import { Container, Content } from "./styles";
 
 interface Props {
   title: string;
@@ -11,9 +11,7 @@ const Block = ({ title, content, t }: Props) => {
   return (
     <Container>
       <h2>{t(title)}</h2>
-      <TextWrapper>
-        <Content>{t(content)}</Content>
-      </TextWrapper>
+      <Content>{t(content)}</Content>
     </Container>
   );
 };

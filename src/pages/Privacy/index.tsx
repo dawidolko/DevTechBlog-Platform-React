@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import Container from "../../common/Container";
 import {
   PageContainer,
@@ -12,10 +11,6 @@ import {
 } from "./styles";
 
 const Privacy = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
     <Container>
       <PageContainer>

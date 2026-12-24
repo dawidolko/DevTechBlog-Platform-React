@@ -2,9 +2,9 @@ import styled from "styled-components";
 import { Link } from "react-router-dom";
 
 export const PageContainer = styled("div")`
-  max-width: 800px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 2rem 0 4rem;
+  padding: 1.5rem 0 var(--section-gap);
 `;
 
 export const BackLink = styled(Link)`
@@ -13,11 +13,12 @@ export const BackLink = styled(Link)`
   gap: 0.5rem;
   color: #18216d;
   font-size: 0.95rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
   transition: color 0.2s;
 
   &:hover {
-    color: rgb(255, 130, 92);
+    text-decoration: underline rgb(255, 130, 92) 2px;
+    text-underline-offset: 4px;
   }
 `;
 
@@ -35,8 +36,8 @@ export const PageTitle = styled("h1")`
 export const LastUpdated = styled("p")`
   font-size: 0.9rem;
   color: #6b6b8d;
-  margin-bottom: 2.5rem;
-  padding-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
   border-bottom: 1px solid #e0e0ee;
 `;
 
@@ -53,7 +54,7 @@ export const SectionTitle = styled("h2")`
 
 export const Paragraph = styled("p")`
   font-size: 1.05rem;
-  line-height: 1.8;
+  line-height: 1.7;
   color: #2a2a4a;
   margin-bottom: 1rem;
 `;
