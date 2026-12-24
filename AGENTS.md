@@ -6,8 +6,9 @@ emerge — do not pad sections with content that is not established yet.
 ## What this project is
 
 A developer tech blog built with React 18, TypeScript, Ant Design and styled
-components, using HashRouter so it can be served from GitHub Pages. Posts,
-authors and categories live in a typed data layer under `src/data/`.
+components. The build stores every route as HTML, so it can be served from
+GitHub Pages. Posts, authors and categories live in a typed data layer under
+`src/data/`.
 
 Read [README.md](README.md) first — it documents the architecture and the
 commands used day to day.
@@ -50,13 +51,14 @@ passed in at build time is compiled into the public bundle — a build-time
 
 ## Data layer
 
-Content is data, not markup. A new post is an entry in `src/data/posts.ts` — it
-never means editing a component. Keep the presentation layer free of literal
-post content so the two can change independently.
+Content is data, not markup. A new post is an entry in `src/data/posts.ts` and
+one in `src/routes-meta.json` — it never means editing a component. Keep the
+presentation layer free of literal post content so the two can change
+independently.
 
 ## Before finishing
 
-- [ ] `npm run build` succeeds.
+- [ ] `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` succeed.
 - [ ] New content went into `src/data/`, not into a component.
 - [ ] No secrets committed.
 - [ ] Copy is English.

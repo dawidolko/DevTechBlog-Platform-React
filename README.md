@@ -8,7 +8,7 @@
 
 **DevPulse** is a modern developer tech blog built as a single-page React application with TypeScript, Ant Design and Styled Components. It presents practical engineering articles across categories such as React, TypeScript, Node.js, DevOps, System Design, AI & ML, Web Performance and Career.
 
-The repository demonstrates a clean separation between the data layer and the presentation layer: all blog posts, authors and categories live as typed TypeScript modules under `src/data/`, while components stay purely presentational. It also showcases lazy-loaded routing, scroll-triggered animations and automated deployment to GitHub Pages.
+The repository demonstrates a clean separation between the data layer and the presentation layer: all blog posts, authors and categories live as typed TypeScript modules under `src/data/`, while components stay purely presentational. Every page is also written as plain HTML during the build, so an article can be read and indexed without JavaScript, and the site is deployed to GitHub Pages automatically.
 
 ![React](https://img.shields.io/badge/React-18.2-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-4.9-3178C6?logo=typescript&logoColor=white)
@@ -23,15 +23,15 @@ The repository demonstrates a clean separation between the data layer and the pr
 ## 🎯 Key Features
 
 - 📰 **Blog Post Cards** — Post previews grouped by category, with excerpt, tags, author, date and read time
-- 📄 **Post Detail Pages** — Dedicated route (`/post/:id`) rendering the full article content
+- 📄 **Post Detail Pages** — Dedicated route (`/post/:id`) rendering the full article content, with a link to the next article and related ones
 - 🏷️ **Category System** — Eight typed categories (React, TypeScript, Node.js, DevOps, System Design, AI & ML, Web Performance, Career), each with its own colour and icon
 - 🗂️ **Separated Data Layer** — Posts, authors, categories and their TypeScript interfaces live in `src/data/`, independent of the UI
-- ⚡ **Lazy-Loaded Routing** — React Router v5 with `HashRouter` and `React.lazy` code splitting per page
-- 🎞️ **Scroll Animations** — Reveal-on-scroll effects powered by React Awesome Reveal
+- ⚡ **Prerendered Pages** — React Router v5 with real addresses; the build stores each route as HTML with its own title, description, canonical link, structured data and share picture
+- 🧭 **Clear Navigation** — A bar that stays at the top and marks the current section, and a phone menu that keeps the keyboard focus inside
 - 📬 **Contact Form** — Client-side validation through a custom `useForm` hook and validation rules
 - 📜 **Policy Pages** — Privacy Policy and Editorial Guidelines as standalone routes
 - 🌐 **i18n Ready** — i18next with browser language detection and English translation files
-- 📱 **Responsive Layout** — Mobile-friendly design with a hamburger menu in the header
+- 📱 **Responsive Layout** — Mobile-friendly design with a menu dialog in the header
 - 🧩 **PWA Manifest** — Web app manifest with 192/512 icons, standalone display and theme colour
 - 🤖 **CI/CD** — GitHub Actions workflow that builds and deploys to GitHub Pages on every push to `main`
 
@@ -60,15 +60,15 @@ The repository demonstrates a clean separation between the data layer and the pr
 - **React 18.2** — Component-based UI library
 - **TypeScript 4.9** — Static typing across components and the data layer
 - **Styled Components 5.3** — CSS-in-JS styling and global styles
-- **Ant Design 4.24** — UI component library (grid, form controls, drawer)
-- **React Router v5.3** — Client-side routing via `HashRouter`
-- **React Awesome Reveal 3.8** — Scroll-triggered reveal animations
+- **Ant Design 4.24** — Base styles and notifications
+- **React Router v5.3** — Client-side routing via `BrowserRouter`
 - **i18next / react-i18next** — Internationalisation with browser language detection
 
 ### Build & Tooling
 
 - **React Scripts 5.0 (Create React App)** — Dev server, build pipeline and Jest test runner
 - **ESLint** — `react-app` configuration
+- **Playwright Core** — Opens the finished build in Chrome to store the pages as HTML and draw the share pictures
 
 ### Infrastructure
 
@@ -113,7 +113,7 @@ To create an optimized production build:
 npm run build
 ```
 
-The build output is written to the `build/` folder.
+The build output is written to the `build/` folder. The last step needs Chrome; set `CHROME_PATH` to use another Chromium.
 
 ### Available Scripts
 
@@ -122,6 +122,8 @@ The build output is written to the `build/` folder.
 | `npm start` | Start development server on port 3000 |
 | `npm run build` | Create optimized production build |
 | `npm test` | Run tests with Jest |
+| `npm run lint` | Check the code with ESLint |
+| `npm run typecheck` | Check the types |
 
 ### Deployment (GitHub Pages)
 
@@ -139,7 +141,7 @@ The workflow file is at `.github/workflows/deploy.yml`.
 
 ## ♿ Accessibility
 
-An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
+An accessibility panel changes text size, contrast, font and motion, and remembers the choice on the device. Its button floats in the corner of wide windows; on phones it stands at the end of the page and the menu opens it as well. It sits on top of the markup and does not replace accessible markup.
 
 ---
 
@@ -150,16 +152,17 @@ DevTechBlog-Platform-React/
 ├── 📁 docs/
 │   └── 🖼️ screenshots/       # README preview images
 ├── 📁 public/                # Static assets, index.html, manifest, CNAME, fonts, SVG icons
+├── 📁 scripts/               # Prerendering of the pages, search data, share pictures
 ├── 📁 src/
 │   ├── 🧱 common/            # Reusable UI primitives (Button, Input, TextArea, Container,
 │   │                         #   SvgIcon, ScrollToTop) + form hooks and validation rules
-│   ├── ⚛️ components/        # Feature components (Header, Footer, BlogCard, BlogSection,
+│   ├── ⚛️ components/        # Feature components (Header, Footer, BlogCard, BlogSection, CategoryBadge,
 │   │                         #   Block, ContentBlock, MiddleBlock, ContactForm)
 │   ├── 📝 content/           # JSON content for page sections (Intro, About, Mission, …)
 │   ├── 📊 data/              # Data layer — posts.ts, authors.ts, categories.ts, types.ts
 │   ├── 🌍 locales/           # i18n translation files (en)
 │   ├── 📄 pages/             # Page components (Home, Post, Privacy, Guidelines)
-│   ├── 🛣️ router/            # Route configuration and lazy-loading router
+│   ├── 🛣️ router/            # Route configuration, page titles and scrolling
 │   ├── 🎨 styles/            # Global styles
 │   └── 💻 index.tsx          # Application entry point
 ├── 📦 package.json           # Project metadata and dependencies
@@ -175,10 +178,10 @@ All blog data is stored in `src/data/` and separated from the presentation layer
 
 - **`posts.ts`** — Blog post entries with title, excerpt, content, metadata
 - **`authors.ts`** — Author profiles
-- **`categories.ts`** — Category definitions with colors and icons
+- **`categories.ts`** — Category definitions with their colours
 - **`types.ts`** — TypeScript interfaces for all data models
 
-To add a new blog post, edit `src/data/posts.ts` and add an entry to the `blogPosts` array.
+To add a new blog post, edit `src/data/posts.ts` and add an entry to the `blogPosts` array. Its title and description for search engines go to `src/routes-meta.json`; the tests check that both exist and have the right length.
 
 ---
 
