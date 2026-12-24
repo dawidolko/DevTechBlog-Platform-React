@@ -1,8 +1,6 @@
-import { Row, Col } from "antd";
 import { withTranslation, TFunction } from "react-i18next";
-import { Slide } from "react-awesome-reveal";
-import { Button } from "../../common/Button";
-import { MiddleBlockSection, Content, ContentWrapper } from "./styles";
+import { ButtonLink } from "../../common/Button";
+import { MiddleBlockSection, Content } from "./styles";
 
 interface MiddleBlockProps {
   title: string;
@@ -11,32 +9,12 @@ interface MiddleBlockProps {
   t: TFunction;
 }
 
-const MiddleBlock = ({ title, content, button, t }: MiddleBlockProps) => {
-  const scrollTo = (id: string) => {
-    const element = document.getElementById(id) as HTMLDivElement;
-    element.scrollIntoView({
-      behavior: "smooth",
-    });
-  };
-  return (
-    <MiddleBlockSection>
-      <Slide direction="up" triggerOnce>
-        <Row justify="center" align="middle">
-          <ContentWrapper>
-            <Col lg={24} md={24} sm={24} xs={24}>
-              <h2>{t(title)}</h2>
-              <Content>{t(content)}</Content>
-              {button && (
-                <Button name="submit" onClick={() => scrollTo("articles")}>
-                  {t(button)}
-                </Button>
-              )}
-            </Col>
-          </ContentWrapper>
-        </Row>
-      </Slide>
-    </MiddleBlockSection>
-  );
-};
+const MiddleBlock = ({ title, content, button, t }: MiddleBlockProps) => (
+  <MiddleBlockSection>
+    <h2>{t(title)}</h2>
+    <Content>{t(content)}</Content>
+    {button && <ButtonLink to="/#articles">{t(button)}</ButtonLink>}
+  </MiddleBlockSection>
+);
 
 export default withTranslation()(MiddleBlock);

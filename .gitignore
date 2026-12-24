@@ -41,3 +41,6 @@ coverage/
 
 # Machine-local Claude settings
 .claude/settings.local.json
+
+# Server bundle left behind by the build of version 2.0.x
+.ssr/

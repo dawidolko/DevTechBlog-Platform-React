@@ -1,6 +1,10 @@
+/*
+  The grid is on the page at once and stays still while it is scrolled. Only a
+  change of the topic moves it, once and by a few pixels, without fading.
+*/
 import { useState } from "react";
-import { Fade } from "react-awesome-reveal";
 import BlogCard from "../BlogCard";
+import { CategoryIcon, categoryColor } from "../CategoryBadge";
 import { getLatestPosts } from "../../data/posts";
 import { categories } from "../../data/categories";
 import { Category } from "../../data/types";
@@ -15,28 +19,27 @@ import {
 } from "./styles";
 
 const BlogSection = () => {
-  const [activeCategory, setActiveCategory] = useState<Category | "All">("All");
+  const [activeCategory, setActiveCategory] = useState<Category | "All" | null>(null);
   const allPosts = getLatestPosts(9);
+  const showAll = activeCategory === null || activeCategory === "All";
 
-  const filteredPosts =
-    activeCategory === "All"
-      ? allPosts
-      : allPosts.filter((post) => post.category === activeCategory);
+  const filteredPosts = showAll
+    ? allPosts
+    : allPosts.filter((post) => post.category === activeCategory);
 
   return (
     <BlogSectionWrapper id="articles">
       <SectionHeader>
-        <Fade direction="up" triggerOnce>
-          <SectionTitle>Latest Posts</SectionTitle>
-          <SectionSubtitle>
-            Fresh insights and tutorials from our engineering team
-          </SectionSubtitle>
-        </Fade>
+        <SectionTitle>Latest Posts</SectionTitle>
+        <SectionSubtitle>
+          Fresh insights and tutorials from our engineering team
+        </SectionSubtitle>
       </SectionHeader>
 
-      <CategoriesRow>
+      <CategoriesRow id="topics" role="group" aria-label="Filter articles by topic">
         <CategoryChip
-          active={activeCategory === "All"}
+          type="button"
+          aria-pressed={showAll}
           onClick={() => setActiveCategory("All")}
         >
           All
@@ -46,27 +49,20 @@ const BlogSection = () => {
           .map((cat) => (
             <CategoryChip
               key={cat.name}
-              active={activeCategory === cat.name}
-              chipColor={cat.color}
+              type="button"
+              aria-pressed={activeCategory === cat.name}
+              $color={categoryColor(cat.name)}
               onClick={() => setActiveCategory(cat.name)}
             >
-              {cat.icon} {cat.name}
+              <CategoryIcon category={cat.name} />
+              {cat.name}
             </CategoryChip>
           ))}
       </CategoriesRow>
 
-      <PostsGrid>
-        {filteredPosts.map((post, index) => (
-          <Fade
-            key={post.id}
-            direction="up"
-            triggerOnce
-            delay={index * 80}
-          >
-            <div style={{ height: "100%" }}>
-              <BlogCard post={post} />
-            </div>
-          </Fade>
+      <PostsGrid key={activeCategory} $moves={activeCategory !== null}>
+        {filteredPosts.map((post) => (
+          <BlogCard key={post.id} post={post} />
         ))}
       </PostsGrid>
     </BlogSectionWrapper>

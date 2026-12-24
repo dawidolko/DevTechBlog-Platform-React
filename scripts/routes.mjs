@@ -19,18 +19,18 @@ export const site = {
   rootId: "root",
 };
 
-function breadcrumbs(route) {
+function breadcrumbs(route, article) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
-      { "@type": "ListItem", position: 2, name: route.title.split(" | ")[0], item: origin + route.path },
+      { "@type": "ListItem", position: 2, name: article ? article.headline : route.title.split(" | ")[0], item: origin + route.path },
     ],
   };
 }
 
-function structuredData(route) {
+export function structuredData(route, article) {
   if (route.path === "/") {
     return [
       {
@@ -43,23 +43,29 @@ function structuredData(route) {
       },
     ];
   }
-  if (route.path.startsWith("/post/")) {
+  if (article) {
     return [
       {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
-        headline: route.title.split(" | ")[0],
+        headline: article.headline,
         description: route.description,
+        datePublished: article.published,
+        articleSection: article.section,
+        keywords: article.tags,
+        inLanguage: "en",
         url: origin + route.path,
-        image: origin + site.image,
+        mainEntityOfPage: origin + route.path,
+        image: origin + article.image,
+        publisher: { "@type": "Organization", name: site.name, url: `${origin}/` },
       },
-      breadcrumbs(route),
+      breadcrumbs(route, article),
     ];
   }
-  return [breadcrumbs(route)];
+  return [breadcrumbs(route, article)];
 }
 
-export const routes = meta.map((route) => ({ ...route, jsonLd: structuredData(route) }));
+export const routes = meta;
 
 export const notFound = {
   probe: "/this-page-does-not-exist/",

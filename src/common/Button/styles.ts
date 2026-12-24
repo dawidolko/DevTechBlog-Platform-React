@@ -1,25 +1,36 @@
-import styled from "styled-components";
+import { Link } from "react-router-dom";
+import styled, { css } from "styled-components";
 
-export const StyledButton = styled("button")<{ $color?: string }>`
-  background: ${(p) => p.$color || "#2e186a"};
-  color: ${(p) => (p.$color ? "#2E186A" : "#fff")};
-  font-size: 1rem;
-  font-weight: 700;
-  width: 100%;
-  border: 1px solid #edf3f5;
+const button = css<{ $light?: boolean }>`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border: 1px solid ${({ $light }) => ($light ? "#cdd1e4" : "#2e186a")};
   border-radius: 4px;
-  padding: 13px 0;
+  background: ${({ $light }) => ($light ? "#fff" : "#2e186a")};
+  color: ${({ $light }) => ($light ? "#2e186a" : "#fff")};
+  font-family: "DM Sans Bold", sans-serif;
+  font-size: 1rem;
+  line-height: 1.2;
   cursor: pointer;
-  margin-top: 0.625rem;
-  max-width: 180px;
-  transition: all 0.3s ease-in-out;
-  box-shadow: 0 16px 30px rgb(23 31 114 / 20%);
+  transition: background-color 0.2s ease-out, border-color 0.2s ease-out,
+    color 0.2s ease-out;
 
   &:hover,
-  &:active,
-  &:focus {
-    color: #fff;
-    border: 1px solid rgb(255, 130, 92);
-    background-color: rgb(255, 130, 92);
+  &:active {
+    border-color: rgb(255, 130, 92);
+    background: rgb(255, 130, 92);
+    color: #18216d;
   }
+`;
+
+export const StyledButton = styled("button")<{ $light?: boolean }>`
+  ${button}
+`;
+
+export const StyledButtonLink = styled(Link)<{ $light?: boolean }>`
+  ${button}
 `;

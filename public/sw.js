@@ -1,5 +1,5 @@
 /*
- * Service worker for DevPulse — Developer Tech Blog. Pages and data are fetched network-first
+ * Service worker for DevPulse: Developer Tech Blog. Pages and data are fetched network-first
  * with the cache as an offline fallback; only content-hashed build assets
  * are served cache-first. Cross-origin requests are never cached. Bump
  * VERSION to drop every old cache on the next activation.

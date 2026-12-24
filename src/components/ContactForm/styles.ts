@@ -1,36 +1,30 @@
 import styled from "styled-components";
 
-export const ContactContainer = styled("div")`
-  padding: 5rem 0;
+export const ContactContainer = styled("section")`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 4rem;
+  margin: var(--section-gap) 0;
 
-  @media only screen and (max-width: 1024px) {
-    padding: 3rem 0;
+  @media only screen and (max-width: 767px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
 export const FormGroup = styled("form")`
   width: 100%;
-  max-width: 520px;
-
-  @media only screen and (max-width: 1045px) {
-    max-width: 100%;
-    margin-top: 2rem;
-  }
 `;
 
 export const Span = styled("span")`
   display: block;
-  font-weight: 600;
-  color: rgb(255, 130, 92);
-  height: 0.775rem;
-  padding: 0 0.675rem;
+  min-height: 1.25rem;
+  margin: 0.25rem 0 0.4rem;
+  color: #18216d;
+  font-family: "DM Sans Bold", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 `;
 
 export const ButtonContainer = styled("div")`
   text-align: end;
-  position: relative;
-
-  @media only screen and (max-width: 414px) {
-    padding-top: 0.75rem;
-  }
 `;

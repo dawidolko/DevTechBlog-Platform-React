@@ -1,40 +1,26 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { SvgIcon } from "../SvgIcon";
-import { ScrollUpContainer } from "./styles";
+import { scrollBehavior } from "../utils/scroll";
+import { ScrollUpButton } from "./styles";
 
 const ScrollToTop = () => {
-  const [showScroll, setShowScroll] = useState(false);
-
-  const checkScrollTop = useCallback(() => {
-    const offsetFromTop = window.scrollY;
-
-    if (!showScroll && offsetFromTop > 350) {
-      setShowScroll(true);
-    } else if (offsetFromTop <= 350) {
-      setShowScroll(false);
-    }
-  }, [showScroll]);
+  const [show, setShow] = useState(false);
 
   useEffect(() => {
-    window.addEventListener("scroll", checkScrollTop);
-    return () => {
-      window.removeEventListener("scroll", checkScrollTop);
-    };
-  }, [checkScrollTop]);
-
-  const scrollUp = () => {
-    const element = document.getElementById("intro") as HTMLDivElement;
-    element.scrollIntoView({
-      behavior: "smooth",
-      block: "end",
-      inline: "nearest",
-    });
-  };
+    const update = () => setShow(window.scrollY > 350);
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   return (
-    <ScrollUpContainer onClick={scrollUp} show={showScroll}>
+    <ScrollUpButton
+      type="button"
+      aria-label="Back to top"
+      onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
+      $show={show}
+    >
       <SvgIcon src="scroll-top.svg" width="20px" height="20px" />
-    </ScrollUpContainer>
+    </ScrollUpButton>
   );
 };
 

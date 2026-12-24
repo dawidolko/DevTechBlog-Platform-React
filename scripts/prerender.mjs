@@ -6,6 +6,10 @@
   so a crawler gets the h1, title, description and canonical of each address in
   the first response. The application replaces that markup when it mounts.
 
+  Search data of an article, such as its date and tags, is read from the rendered
+  page, so it never states more than a reader can see. The share picture of an
+  article is drawn here as well, from its title, topic and drawing.
+
   CHROME_PATH selects the browser. Without it the Chrome already installed on the
   machine or the CI runner is used, so no browser download is needed.
 */
@@ -14,7 +18,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
-import { site, routes, notFound } from "./routes.mjs";
+import { site, routes, notFound, structuredData } from "./routes.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const out = path.resolve(here, "..", site.outDir);
@@ -50,22 +54,24 @@ function serve() {
   return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)));
 }
 
-function jsonLd(route) {
-  return (route.jsonLd || [])
+function jsonLd(route, article) {
+  return (route.noindex ? [] : structuredData(route, article))
     .map((item) => `<script type="application/ld+json">${JSON.stringify(item).replace(/</g, "\\u003c")}</script>`)
     .join("");
 }
 
-function headTags(route) {
+function headTags(route, article) {
   const url = site.origin + route.path;
-  const image = site.origin + site.image;
+  const image = site.origin + (article ? article.image : site.image);
+  const imageAlt = article ? `Cover of the article ${article.headline}` : site.imageAlt;
   const title = escapeHtml(route.title);
   const description = escapeHtml(route.description);
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}"/>`,
     route.noindex ? `<meta name="robots" content="noindex"/>` : `<link rel="canonical" href="${url}"/>`,
-    `<meta property="og:type" content="website"/>`,
+    `<meta property="og:type" content="${article ? "article" : "website"}"/>`,
+    article ? `<meta property="article:published_time" content="${article.published}"/>` : "",
     `<meta property="og:site_name" content="${escapeHtml(site.name)}"/>`,
     `<meta property="og:locale" content="${site.locale}"/>`,
     `<meta property="og:title" content="${title}"/>`,
@@ -74,16 +80,16 @@ function headTags(route) {
     `<meta property="og:image" content="${image}"/>`,
     `<meta property="og:image:width" content="1200"/>`,
     `<meta property="og:image:height" content="630"/>`,
-    `<meta property="og:image:alt" content="${escapeHtml(site.imageAlt)}"/>`,
+    `<meta property="og:image:alt" content="${escapeHtml(imageAlt)}"/>`,
     `<meta name="twitter:card" content="summary_large_image"/>`,
     `<meta name="twitter:title" content="${title}"/>`,
     `<meta name="twitter:description" content="${description}"/>`,
     `<meta name="twitter:image" content="${image}"/>`,
-    jsonLd(route),
+    jsonLd(route, article),
   ].join("");
 }
 
-function render(route, body, css, hero) {
+function render(route, { html, css, article }) {
   const stripped = shell
     .replace(/<title>[\s\S]*?<\/title>/, "")
     .replace(/<meta[^>]+name=["']description["'][^>]*>/g, "")
@@ -92,10 +98,9 @@ function render(route, body, css, hero) {
     .replace(/<meta[^>]+name=["']twitter:[^>]*>/g, "")
     .replace(/<script[^>]+application\/ld\+json[\s\S]*?<\/script>/g, "");
   const style = css ? `<style data-prerender>${css}</style>` : "";
-  const preload = hero ? `<link rel="preload" as="image" href="${hero}" fetchpriority="high"/>` : "";
   return stripped
-    .replace("</head>", () => `${headTags(route)}${preload}${style}</head>`)
-    .replace(new RegExp(`(<div id="${site.rootId}">)\\s*(</div>)`), (_, open, close) => open + body + close);
+    .replace("</head>", () => `${headTags(route, article)}${style}</head>`)
+    .replace(new RegExp(`(<div id="${site.rootId}">)\\s*(</div>)`), (_, open, close) => open + html + close);
 }
 
 async function capture(browser, origin, address) {
@@ -107,34 +112,53 @@ async function capture(browser, origin, address) {
   await page.waitForFunction((id) => document.getElementById(id)?.querySelector("h1"), site.rootId, {
     timeout: 20000,
   });
-  /* Scrolling once lets content that waits for the viewport render as well. */
-  await page.evaluate(async () => {
-    const step = window.innerHeight;
-    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
-      window.scrollTo(0, y);
-      await new Promise((done) => setTimeout(done, 60));
-    }
-    window.scrollTo(0, 0);
-  });
-  await page.waitForTimeout(500);
-  const result = await page.evaluate(({ id, selector }) => {
+  const result = await page.evaluate((id) => {
     const root = document.getElementById(id);
     const css = [...document.styleSheets]
       .filter((sheet) => !sheet.href)
       .flatMap((sheet) => [...sheet.cssRules].map((rule) => rule.cssText))
       .join("");
-    const image = selector && document.querySelector(selector);
-    const background = image ? getComputedStyle(image).backgroundImage : "";
-    const hero = (background.match(/url\("([^"]+)"\)/) || [])[1];
+    const post = root.querySelector("article header")?.parentElement;
+    const text = (selector) => post.querySelector(selector).textContent.trim();
     return {
       html: root.innerHTML,
       css,
       headings: root.querySelectorAll("h1").length,
-      hero: hero && new URL(hero).pathname,
+      article: post && {
+        headline: text("h1"),
+        section: text("[data-category]"),
+        published: post.querySelector("time").dateTime,
+        tags: [...post.querySelectorAll("[data-tag]")].map((tag) => tag.textContent),
+        drawing: post.querySelector("img").getAttribute("src"),
+      },
     };
-  }, { id: site.rootId, selector: site.heroSelector });
+  }, site.rootId);
   await page.close();
   return result;
+}
+
+async function drawShareImage(browser, origin, { headline, section, drawing, image }) {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  await page.route(`${origin}/share-image`, (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: `<!doctype html><style>
+        @font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans-700-latin.woff2"); }
+        body { display: grid; grid-template-columns: 1fr 420px; align-items: center; gap: 48px;
+          box-sizing: border-box; height: 630px; margin: 0; padding: 0 64px 0 72px;
+          border-bottom: 14px solid #ff825c; background: #18216d; color: #fff; font-family: "DM Sans"; }
+        p { margin: 0; font-size: 30px; }
+        h1 { margin: 20px 0 36px; font-size: 58px; line-height: 1.15; text-wrap: balance; }
+      </style>
+      <div><p style="color:#ff825c">${escapeHtml(section)}</p><h1>${escapeHtml(headline)}</h1><p>${escapeHtml(site.name)}</p></div>
+      <img src="${drawing}" width="420" height="336">`,
+    }),
+  );
+  await page.goto(`${origin}/share-image`, { waitUntil: "load" });
+  await page.evaluate(() => document.fonts.ready);
+  fs.mkdirSync(path.dirname(path.join(out, image)), { recursive: true });
+  await page.screenshot({ path: path.join(out, image), type: "jpeg", quality: 85 });
+  await page.close();
 }
 
 function sitemap() {
@@ -153,18 +177,22 @@ const browser = await chromium.launch({
 
 let failed = false;
 for (const route of routes) {
-  const { html, css, headings, hero } = await capture(browser, origin, route.path);
-  if (headings !== 1) {
-    console.error(`prerender: ${route.path} has ${headings} h1 elements.`);
+  const page = await capture(browser, origin, route.path);
+  if (page.headings !== 1) {
+    console.error(`prerender: ${route.path} has ${page.headings} h1 elements.`);
     failed = true;
+  }
+  if (page.article) {
+    page.article.image = `/og/${route.path.split("/")[2]}.jpg`;
+    await drawShareImage(browser, origin, page.article);
   }
   const dir = path.join(out, route.path);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), render(route, html, css, hero));
+  fs.writeFileSync(path.join(dir, "index.html"), render(route, page));
 }
 if (notFound) {
-  const { html, css } = await capture(browser, origin, notFound.probe);
-  fs.writeFileSync(path.join(out, "404.html"), render({ ...notFound, noindex: true }, html, css));
+  const page = await capture(browser, origin, notFound.probe);
+  fs.writeFileSync(path.join(out, "404.html"), render({ ...notFound, noindex: true }, page));
 }
 fs.writeFileSync(path.join(out, "sitemap.xml"), sitemap());
 
