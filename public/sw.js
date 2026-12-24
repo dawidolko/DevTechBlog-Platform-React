@@ -1,15 +1,15 @@
 /*
- * Service worker for DevPulse — Developer Tech Blog. Pages and data are fetched network-first
+ * Service worker for DevPulse. Pages and data are fetched network-first
  * with the cache as an offline fallback; only content-hashed build assets
  * are served cache-first. Cross-origin requests are never cached. Bump
  * VERSION to drop every old cache on the next activation.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PREFIX = 'devpulse';
 const STATIC_CACHE = `${PREFIX}-static-${VERSION}`;
 const PAGES_CACHE = `${PREFIX}-pages-${VERSION}`;
 const START_URL = '/';
-const HASHED = [/^\/static\/(js|css|media)\/.+\.[0-9a-f]{8}\./];
+const HASHED = [/^\/assets\//];
 const PAGES_LIMIT = 60;
 
 self.addEventListener('install', (event) => {

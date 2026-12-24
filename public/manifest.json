@@ -1,32 +1,22 @@
 {
   "id": "/",
-  "name": "DevPulse — Developer Tech Blog",
+  "name": "DevPulse developer blog",
   "short_name": "DevPulse",
-  "description": "Developer tech blog with practical articles on React, TypeScript, Node.js, DevOps and system design.",
+  "description": "Practical articles on React, TypeScript, Node.js, DevOps, system design and AI.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#18216d",
+  "theme_color": "#ffffff",
+  "categories": ["education", "news"],
+  "shortcuts": [
+    { "name": "All articles", "url": "/articles/" },
+    { "name": "Reading paths", "url": "/reading-paths/" }
+  ],
   "icons": [
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
