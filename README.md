@@ -26,7 +26,7 @@ The repository demonstrates a clean separation between the data layer and the pr
 - 📄 **Post Detail Pages** — Dedicated route (`/post/:id`) rendering the full article content
 - 🏷️ **Category System** — Eight typed categories (React, TypeScript, Node.js, DevOps, System Design, AI & ML, Web Performance, Career), each with its own colour and icon
 - 🗂️ **Separated Data Layer** — Posts, authors, categories and their TypeScript interfaces live in `src/data/`, independent of the UI
-- ⚡ **Lazy-Loaded Routing** — React Router v5 with `HashRouter` and `React.lazy` code splitting per page
+- ⚡ **Lazy-Loaded Routing** — React Router v5 with `BrowserRouter` and `React.lazy` code splitting per page
 - 🎞️ **Scroll Animations** — Reveal-on-scroll effects powered by React Awesome Reveal
 - 📬 **Contact Form** — Client-side validation through a custom `useForm` hook and validation rules
 - 📜 **Policy Pages** — Privacy Policy and Editorial Guidelines as standalone routes
@@ -61,7 +61,7 @@ The repository demonstrates a clean separation between the data layer and the pr
 - **TypeScript 4.9** — Static typing across components and the data layer
 - **Styled Components 5.3** — CSS-in-JS styling and global styles
 - **Ant Design 4.24** — UI component library (grid, form controls, drawer)
-- **React Router v5.3** — Client-side routing via `HashRouter`
+- **React Router v5.3** — Client-side routing via `BrowserRouter`, with a static HTML file for every route
 - **React Awesome Reveal 3.8** — Scroll-triggered reveal animations
 - **i18next / react-i18next** — Internationalisation with browser language detection
 
@@ -81,7 +81,7 @@ The repository demonstrates a clean separation between the data layer and the pr
 
 ### Prerequisites
 
-- **Node.js** >= 14.x
+- **Node.js** 22 (the version the deployment uses)
 - **npm** >= 6.x (or **yarn** >= 1.22)
 - **Git** for version control
 - A modern web browser (Chrome, Firefox, Safari, Edge)
