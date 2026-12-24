@@ -41,5 +41,3 @@ coverage/
 
 # Machine-local Claude settings
 .claude/settings.local.json
-
-.ssr/

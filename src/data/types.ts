@@ -1,39 +1,42 @@
-/* The shapes of the content: what an article and a topic are made of. */
-export type TopicId = 'react' | 'typescript' | 'nodejs' | 'devops' | 'system-design' | 'ai' | 'web-performance' | 'career';
-
-export interface Post {
-  /** Part of the address /post/<id>/ and the name of the text in src/data/articles. Never change it after publishing. */
-  id: string;
-  title: string;
-  /** Title for search results, under 60 characters, the phrase first. */
-  seoTitle: string;
-  /** Description for search results, under 155 characters. */
-  description: string;
-  excerpt: string;
-  topic: TopicId;
-  /** Other topics on whose pages the article is listed too. */
-  also: TopicId[];
-  tags: string[];
-  date: string;
-  updated: string;
-}
-
-export interface Topic {
-  id: TopicId;
+export interface Author {
   name: string;
-  /** Heading of the topic page. */
-  heading: string;
-  seoTitle: string;
-  description: string;
-  /** One line for the menu and the lists. */
-  line: string;
-  intro: string[];
-  terms: [term: string, meaning: string][];
+  avatar: string;
+  role: string;
+  bio: string;
+  social: {
+    github?: string;
+    twitter?: string;
+    linkedin?: string;
+  };
 }
 
-export interface ReadingPath {
+export interface BlogPost {
   id: string;
   title: string;
-  reason: string;
-  posts: string[];
+  excerpt: string;
+  content: string;
+  category: Category;
+  tags: string[];
+  author: Author;
+  date: string;
+  readTime: string;
+  featured: boolean;
+  image: string;
+}
+
+export type Category =
+  | "React"
+  | "TypeScript"
+  | "Node.js"
+  | "DevOps"
+  | "System Design"
+  | "AI & ML"
+  | "Web Performance"
+  | "Career";
+
+export interface CategoryInfo {
+  name: Category;
+  description: string;
+  color: string;
+  icon: string;
 }

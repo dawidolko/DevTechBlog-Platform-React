@@ -1,16 +1,16 @@
 # AGENTS.md
 
 Guide for agents working on DevPulse. Add a section per area as conventions
-emerge; do not pad sections with content that is not established yet.
+emerge — do not pad sections with content that is not established yet.
 
 ## What this project is
 
-A developer blog built with Vite, React 19, TypeScript and plain CSS. During the
-build every page is written as static HTML, so it can be read without a script,
-and GitHub Pages serves it. Articles, topics and reading paths live in `src/data/`.
+A developer tech blog built with React 18, TypeScript, Ant Design and styled
+components, using HashRouter so it can be served from GitHub Pages. Posts,
+authors and categories live in a typed data layer under `src/data/`.
 
-Read [README.md](README.md) first: it documents the architecture and the
-commands used day to day. The search plan is in [docs/seo.md](docs/seo.md).
+Read [README.md](README.md) first — it documents the architecture and the
+commands used day to day.
 
 ## Language
 
@@ -26,7 +26,7 @@ Comments explain **why**, not what. The code already says what it does.
   trailing one-line comments tacked onto the end of a statement.
 - A comment that restates the code is deleted rather than reworded.
 - Document the constraint, the trade-off or the failure mode that made the code
-  look the way it does: that is the part a reader cannot recover from the code.
+  look the way it does — that is the part a reader cannot recover from the code.
 
 ## Accessibility
 
@@ -45,22 +45,18 @@ Non-negotiable, and cheap if you keep to the existing components:
 
 The site is exported as static files and served from GitHub Pages. Anything
 that needs a server at request time will not work. In particular, any value
-passed in at build time is compiled into the public bundle: a build-time
+passed in at build time is compiled into the public bundle — a build-time
 "secret" is readable by anyone who opens the page.
 
-## Content
+## Data layer
 
-Content is data, not markup. A new article is an entry in `src/data/posts.ts` and
-a file `src/data/articles/<id>.md`; it never means editing a component. The
-address of a published article never changes.
-
-- Statements need a source; what cannot be confirmed is left out.
-- An example marked as checked is run by `tests/examples.test.ts`.
-- Nothing is invented: no authors, reader counts or quotes.
+Content is data, not markup. A new post is an entry in `src/data/posts.ts` — it
+never means editing a component. Keep the presentation layer free of literal
+post content so the two can change independently.
 
 ## Before finishing
 
-- [ ] `npm run verify` succeeds, and `npm run test:browser` after a visible change.
+- [ ] `npm run build` succeeds.
 - [ ] New content went into `src/data/`, not into a component.
 - [ ] No secrets committed.
 - [ ] Copy is English.
