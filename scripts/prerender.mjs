@@ -8,7 +8,9 @@
 
   Search data of an article, such as its date and tags, is read from the rendered
   page, so it never states more than a reader can see. The share picture of an
-  article is drawn here as well, from its title, topic and drawing.
+  article is public/og/<slug>.jpg, a photograph of the article made by
+  standard/share in github.com/dawidolko/dawidolko. An article without one gets
+  the picture of the site.
 
   CHROME_PATH selects the browser. Without it the Chrome already installed on the
   machine or the CI runner is used, so no browser download is needed.
@@ -63,7 +65,7 @@ function jsonLd(route, article) {
 function headTags(route, article) {
   const url = site.origin + route.path;
   const image = site.origin + (article ? article.image : site.image);
-  const imageAlt = article ? `Cover of the article ${article.headline}` : site.imageAlt;
+  const imageAlt = article?.pictured ? `The article ${article.headline} on DevPulse` : site.imageAlt;
   const title = escapeHtml(route.title);
   const description = escapeHtml(route.description);
   return [
@@ -129,36 +131,11 @@ async function capture(browser, origin, address) {
         section: text("[data-category]"),
         published: post.querySelector("time").dateTime,
         tags: [...post.querySelectorAll("[data-tag]")].map((tag) => tag.textContent),
-        drawing: post.querySelector("img").getAttribute("src"),
       },
     };
   }, site.rootId);
   await page.close();
   return result;
-}
-
-async function drawShareImage(browser, origin, { headline, section, drawing, image }) {
-  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-  await page.route(`${origin}/share-image`, (route) =>
-    route.fulfill({
-      contentType: "text/html",
-      body: `<!doctype html><style>
-        @font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans-700-latin.woff2"); }
-        body { display: grid; grid-template-columns: 1fr 420px; align-items: center; gap: 48px;
-          box-sizing: border-box; height: 630px; margin: 0; padding: 0 64px 0 72px;
-          border-bottom: 14px solid #ff825c; background: #18216d; color: #fff; font-family: "DM Sans"; }
-        p { margin: 0; font-size: 30px; }
-        h1 { margin: 20px 0 36px; font-size: 58px; line-height: 1.15; text-wrap: balance; }
-      </style>
-      <div><p style="color:#ff825c">${escapeHtml(section)}</p><h1>${escapeHtml(headline)}</h1><p>${escapeHtml(site.name)}</p></div>
-      <img src="${drawing}" width="420" height="336">`,
-    }),
-  );
-  await page.goto(`${origin}/share-image`, { waitUntil: "load" });
-  await page.evaluate(() => document.fonts.ready);
-  fs.mkdirSync(path.dirname(path.join(out, image)), { recursive: true });
-  await page.screenshot({ path: path.join(out, image), type: "jpeg", quality: 85 });
-  await page.close();
 }
 
 function sitemap() {
@@ -183,8 +160,9 @@ for (const route of routes) {
     failed = true;
   }
   if (page.article) {
-    page.article.image = `/og/${route.path.split("/")[2]}.jpg`;
-    await drawShareImage(browser, origin, page.article);
+    const image = `/og/${route.path.split("/")[2]}.jpg`;
+    page.article.pictured = fs.existsSync(path.join(out, image));
+    page.article.image = page.article.pictured ? image : site.image;
   }
   const dir = path.join(out, route.path);
   fs.mkdirSync(dir, { recursive: true });

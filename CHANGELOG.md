@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Shared links have a new picture: the page itself above a band with the logo, the name and the address.
+
 ## 2.1.0 (2026-12-25)
 
 The look from before version 2.0.0 is back and lightly polished. Colours, typeface, order of sections and texts stay.

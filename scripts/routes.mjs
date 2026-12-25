@@ -14,7 +14,7 @@ export const site = {
   name: "DevPulse",
   locale: "en_US",
   image: "/og-image.jpg",
-  imageAlt: "DevPulse developer tech blog home page",
+  imageAlt: "The home page of DevPulse with the headline Where developers stay ahead and a drawing of a laptop",
   outDir: "build",
   rootId: "root",
 };
