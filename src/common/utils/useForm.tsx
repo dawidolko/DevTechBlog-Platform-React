@@ -1,3 +1,5 @@
+/* State, validation and sending of the contact form. The address of the endpoint is empty, so it has to be
+   filled in before a message can be sent. */
 import { useState } from "react";
 import { notification } from "antd";
 
@@ -28,7 +30,7 @@ export const useForm = (validate: { (values: IValues): IValues }) => {
     const errors = validate(values);
     setFormState((prevState) => ({ ...prevState, errors }));
 
-    const url = ""; // Fill in your API URL here
+    const url = "";
 
     try {
       if (Object.values(errors).every((error) => error === "")) {

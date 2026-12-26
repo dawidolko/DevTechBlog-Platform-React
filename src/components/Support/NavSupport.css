@@ -2,6 +2,7 @@
  * Navbar support entry and its dropdown panel in the DevPulse navy palette,
  * plus the drawer section on phones. Between 768 and 1100 px the label hides
  * and the heart stays, so the nav never wraps.
+ * @media (max-width: 1023px): Below 1024 px the desktop links already fill the row; the heart would wrap it.
  */
 .nsup,
 .nsup-menu {
@@ -21,7 +22,6 @@
   vertical-align: middle;
 }
 
-/* Below 1024 px the desktop links already fill the row; the heart would wrap it. */
 @media (max-width: 1023px) {
   .nav-support-item {
     display: none;
